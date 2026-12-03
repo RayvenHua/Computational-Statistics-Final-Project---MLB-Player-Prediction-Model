@@ -1,0 +1,27 @@
+
+Call:
+lm(formula = f, data = train)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-102.769  -16.062   -0.269   16.486  137.073 
+
+Coefficients:
+              Estimate Std. Error t value Pr(>|t|)    
+(Intercept) 109.553693  14.264910   7.680 2.76e-14 ***
+Age          -1.049134   0.189564  -5.534 3.64e-08 ***
+PA            0.004146   0.007636   0.543  0.58720    
+HR            0.357670   0.185379   1.929  0.05386 .  
+AVG         -35.431653  87.894995  -0.403  0.68692    
+OBP         -84.637710  98.989475  -0.855  0.39267    
+SLG          13.796239  30.829994   0.447  0.65458    
+BB_pct      116.014440  69.748598   1.663  0.09644 .  
+K_pct       -36.824089  13.599927  -2.708  0.00685 ** 
+wRC_plus      0.393466   0.097810   4.023 6.02e-05 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 26.18 on 1598 degrees of freedom
+Multiple R-squared:  0.2076,	Adjusted R-squared:  0.2031 
+F-statistic: 46.51 on 9 and 1598 DF,  p-value: < 2.2e-16
+
