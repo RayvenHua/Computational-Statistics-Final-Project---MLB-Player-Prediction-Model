@@ -1,0 +1,13 @@
+library(tidyverse)
+d <- read_csv('data/model_data.csv', show_col_types = FALSE)
+d <- filter(d, Next_Season <= 2023)
+save_plot <- function(p, name) { print(p); ggsave(file.path('outputs',name), p, width=8,height=5,dpi=160) }
+write_csv(d %>% summarise(Players=n_distinct(playerid), Observations=n(), Mean_Age=mean(Age), Mean_wRC=mean(wRC_plus), SD_wRC=sd(wRC_plus), Mean_OPS=mean(OPS)), 'outputs/summary.csv')
+write_csv(d %>% mutate(Change=Next_wRC-wRC_plus) %>% arrange(desc(abs(Change))) %>% select(Name,Season,PA,wRC_plus,Next_wRC,Change) %>% head(15), 'outputs/extreme_changes.csv')
+save_plot(ggplot(d,aes(wRC_plus,Next_wRC))+geom_point(alpha=.3,color='steelblue')+geom_smooth(method='lm',color='black')+labs(title='Current vs. next-season offense',x='Current wRC+',y='Next-season wRC+')+theme_minimal(),'current_future.png')
+save_plot(ggplot(d,aes(Age,Next_wRC))+geom_point(alpha=.2)+geom_smooth(method='loess',color='steelblue')+labs(title='Age and next-season offense',y='Next-season wRC+')+theme_minimal(),'age.png')
+save_plot(ggplot(d,aes(Next_wRC-wRC_plus))+geom_histogram(bins=35,fill='steelblue',color='white')+geom_vline(xintercept=0,linetype='dashed')+labs(title='Year-to-year changes in offense',x='Change in wRC+',y='Player-seasons')+theme_minimal(),'change.png')
+cors <- cor(select(d,Age,PA,HR,AVG,OBP,SLG,OPS,BB_pct,K_pct,wRC_plus,Next_wRC))
+write.csv(cors,'outputs/correlations.csv')
+p <- as.data.frame(cors) %>% rownames_to_column('Variable') %>% pivot_longer(-Variable,names_to='Other',values_to='Correlation') %>% ggplot(aes(Variable,Other,fill=Correlation))+geom_tile()+geom_text(aes(label=round(Correlation,2)),size=2.7)+scale_fill_gradient2(low='firebrick',mid='white',high='steelblue',limits=c(-1,1))+theme_minimal()+theme(axis.text.x=element_text(angle=45,hjust=1))+labs(title='Batting statistic correlations',x=NULL,y=NULL)
+save_plot(p,'correlations.png')
