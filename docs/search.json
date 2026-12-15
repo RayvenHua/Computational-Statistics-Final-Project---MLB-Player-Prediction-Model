@@ -1,0 +1,93 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Predicting MLB Player Performance",
+    "section": "",
+    "text": "For our project, we wanted to see how well we could predict an MLB player’s performance in the following season based on their previous batting statistics. We were also interested in seeing whether more complicated models would actually give us better results."
+  },
+  {
+    "objectID": "index.html#introduction",
+    "href": "index.html#introduction",
+    "title": "Predicting MLB Player Performance",
+    "section": "",
+    "text": "For our project, we wanted to see how well we could predict an MLB player’s performance in the following season based on their previous batting statistics. We were also interested in seeing whether more complicated models would actually give us better results."
+  },
+  {
+    "objectID": "index.html#research-questions",
+    "href": "index.html#research-questions",
+    "title": "Predicting MLB Player Performance",
+    "section": "Research Questions",
+    "text": "Research Questions\n\nHow accurately can we predict a player’s next-season wRC+?\nWhat batting statistics are the most useful for predictions?\nDo more complex models perform better than linear regression?"
+  },
+  {
+    "objectID": "index.html#our-data",
+    "href": "index.html#our-data",
+    "title": "Predicting MLB Player Performance",
+    "section": "Our Data",
+    "text": "Our Data\nWe collected batting statistics from FanGraphs from 2018 to 2025. We used statistics such as age, home runs, batting average, walk percentage, strikeout percentage, and wRC+.\nWe trained our models on data with target seasons from 2019 to 2023 and tested them on 2024 and 2025."
+  },
+  {
+    "objectID": "index.html#exploring-the-data",
+    "href": "index.html#exploring-the-data",
+    "title": "Predicting MLB Player Performance",
+    "section": "Exploring the Data",
+    "text": "Exploring the Data\n\nThere is a positive relationship between current and next-season wRC+, but there is still a lot of variation between seasons.\n\nMany of the batting statistics are correlated with each other, which is one reason we wanted to use ridge and elastic net regression."
+  },
+  {
+    "objectID": "index.html#models",
+    "href": "index.html#models",
+    "title": "Predicting MLB Player Performance",
+    "section": "Models",
+    "text": "Models\nWe used five different models:\n\nLinear regression\nRidge regression\nRandom forest\nBoosting\nElastic net regression\n\nWe compared the models using RMSE and MAE."
+  },
+  {
+    "objectID": "index.html#results",
+    "href": "index.html#results",
+    "title": "Predicting MLB Player Performance",
+    "section": "Results",
+    "text": "Results\n\n\nBoosting performed the best, with an RMSE of 24.86. However, linear regression was extremely close at 24.88. We were surprised that the more complicated models did not make a much bigger difference."
+  },
+  {
+    "objectID": "index.html#variable-importance",
+    "href": "index.html#variable-importance",
+    "title": "Predicting MLB Player Performance",
+    "section": "Variable Importance",
+    "text": "Variable Importance\n\nBased on our random forest model, current wRC+, slugging percentage, and home runs were the three most important predictors."
+  },
+  {
+    "objectID": "index.html#elastic-net",
+    "href": "index.html#elastic-net",
+    "title": "Predicting MLB Player Performance",
+    "section": "Elastic Net",
+    "text": "Elastic Net\nFor our statistical extension, we explored elastic net regression. Elastic net combines ridge and LASSO regression.\n\nOur best model had an alpha of 0.25 and kept all nine predictors. Its performance was very similar to ridge regression."
+  },
+  {
+    "objectID": "index.html#shiny-app",
+    "href": "index.html#shiny-app",
+    "title": "Predicting MLB Player Performance",
+    "section": "Shiny App",
+    "text": "Shiny App\nFor our programming extension, we created a Shiny app where users can enter a player’s batting statistics and see what each model predicts for the following season.\nThe app also allows users to compare model performance and look at variable importance."
+  },
+  {
+    "objectID": "index.html#limitations",
+    "href": "index.html#limitations",
+    "title": "Predicting MLB Player Performance",
+    "section": "Limitations",
+    "text": "Limitations\nBaseball is difficult to predict because players can get injured, lose playing time, or have unexpectedly good or bad seasons. Our data also only includes players with at least 100 plate appearances in consecutive seasons."
+  },
+  {
+    "objectID": "index.html#conclusion",
+    "href": "index.html#conclusion",
+    "title": "Predicting MLB Player Performance",
+    "section": "Conclusion",
+    "text": "Conclusion\nOverall, our models were able to improve on our baseline predictions. Boosting performed the best, but the difference between the five models was small.\nOne of our biggest takeaways was that a more complicated model does not necessarily mean a better prediction."
+  },
+  {
+    "objectID": "index.html#links",
+    "href": "index.html#links",
+    "title": "Predicting MLB Player Performance",
+    "section": "Links",
+    "text": "Links\nGitHub Repository\nFanGraphs Data"
+  }
+]
