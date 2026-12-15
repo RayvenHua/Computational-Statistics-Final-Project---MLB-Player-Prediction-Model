@@ -114,3 +114,10 @@ model does not necessarily mean a better prediction.
 [GitHub Repository](https://github.com/RayvenHua/Computational-Statistics-Final-Project---MLB-Player-Prediction-Model)
 
 [FanGraphs Data](https://www.fangraphs.com/)
+
+## Written Report
+
+For a detailed explanation of our methodology, statistical analysis, model comparisons, extensions, and conclusions, please see our full written report:
+
+[Read the Full Written Report](https://docs.google.com/document/d/1Gz1_LwPaJrsxj7X6_3oDX_VG0s4Zy_bM/edit)
+
