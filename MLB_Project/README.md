@@ -59,4 +59,6 @@ Our dataset only includes players with at least 100 plate appearances in consecu
 
 ## AI Disclosure
 
-ChatGPT was used to assist with organizing the project, understanding statistical methods, and interpreting model results.
+## Generative AI Disclosure
+
+ChatGPT was used as a supplementary tool throughout this project to assist with understanding statistical methods, programming and debugging in R, interpreting model results, reviewing project requirements, and organizing project documentation. All AI-assisted work was reviewed by the group, and the group takes responsibility for the accuracy of the analysis, implementation, and conclusions.
