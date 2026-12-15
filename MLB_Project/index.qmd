@@ -1,0 +1,116 @@
+---
+title: "Predicting MLB Player Performance"
+author: "James Quintero and Ray Levine"
+---
+
+## Introduction
+
+For our project, we wanted to see how well we could
+predict an MLB player's performance in the following
+season based on their previous batting statistics.
+We were also interested in seeing whether more
+complicated models would actually give us better results.
+
+## Research Questions
+
+1. How accurately can we predict a player's next-season wRC+?
+2. What batting statistics are the most useful for predictions?
+3. Do more complex models perform better than linear regression?
+
+## Our Data
+
+We collected batting statistics from FanGraphs from
+2018 to 2025. We used statistics such as age, home runs,
+batting average, walk percentage, strikeout percentage,
+and wRC+.
+
+We trained our models on data with target seasons
+from 2019 to 2023 and tested them on 2024 and 2025.
+
+## Exploring the Data
+
+![](outputs/current_future.png)
+
+There is a positive relationship between current and
+next-season wRC+, but there is still a lot of variation
+between seasons.
+
+![](outputs/correlations.png)
+
+Many of the batting statistics are correlated with
+each other, which is one reason we wanted to use
+ridge and elastic net regression.
+
+## Models
+
+We used five different models:
+
+- Linear regression
+- Ridge regression
+- Random forest
+- Boosting
+- Elastic net regression
+
+We compared the models using RMSE and MAE.
+
+## Results
+
+![](outputs/final_rmse.png)
+
+![](outputs/final_mae.png)
+
+Boosting performed the best, with an RMSE of 24.86.
+However, linear regression was extremely close at 24.88.
+We were surprised that the more complicated models
+did not make a much bigger difference.
+
+## Variable Importance
+
+![](outputs/rf_importance.png)
+
+Based on our random forest model, current wRC+,
+slugging percentage, and home runs were the three
+most important predictors.
+
+## Elastic Net
+
+For our statistical extension, we explored elastic net
+regression. Elastic net combines ridge and LASSO
+regression.
+
+![](outputs/elastic_tuning.png)
+
+Our best model had an alpha of 0.25 and kept all nine
+predictors. Its performance was very similar to ridge
+regression.
+
+## Shiny App
+
+For our programming extension, we created a Shiny
+app where users can enter a player's batting statistics
+and see what each model predicts for the following season.
+
+The app also allows users to compare model performance
+and look at variable importance.
+
+## Limitations
+
+Baseball is difficult to predict because players can
+get injured, lose playing time, or have unexpectedly
+good or bad seasons. Our data also only includes players
+with at least 100 plate appearances in consecutive seasons.
+
+## Conclusion
+
+Overall, our models were able to improve on our
+baseline predictions. Boosting performed the best,
+but the difference between the five models was small.
+
+One of our biggest takeaways was that a more complicated
+model does not necessarily mean a better prediction.
+
+## Links
+
+[GitHub Repository](https://github.com/RayvenHua/Computational-Statistics-Final-Project---MLB-Player-Prediction-Model)
+
+[FanGraphs Data](https://www.fangraphs.com/)
