@@ -1,0 +1,93 @@
+---
+title: "Predicting MLB Player Performance"
+author: "James Quintero and Ray Levine"
+format:
+  html:
+    toc: true
+    embed-resources: true
+execute:
+  echo: true
+  message: false
+---
+
+This document runs the R scripts for our final project in order. Our goal is to predict next-season wRC+ using MLB batting statistics from 2018–2025. The models use 2019–2023 target seasons for training and 2024–2025 for testing.
+
+## 1. Setup
+
+```{r}
+packages <- c("baseballr", "tidyverse", "glmnet", "randomForest", "gbm")
+missing <- packages[!sapply(packages, requireNamespace, quietly = TRUE)]
+if (length(missing)) {
+  install.packages(missing, repos = "https://cloud.r-project.org")
+}
+```
+
+## 2. Data collection and preparation
+
+```{r}
+source("01_data.R", echo = TRUE, max.deparse.length = 10000)
+```
+
+## 3. Exploratory data analysis
+
+```{r}
+source("02_explore.R", echo = TRUE, max.deparse.length = 10000)
+```
+
+## 4. Baselines, linear regression and ridge regression
+
+```{r}
+source("03_models.R", echo = TRUE, max.deparse.length = 10000)
+```
+
+## 5. Random forest
+
+```{r}
+source("04_random_forest.R", echo = TRUE, max.deparse.length = 10000)
+```
+
+## 6. Boosting
+
+```{r}
+source("05_boosting.R", echo = TRUE, max.deparse.length = 10000)
+```
+
+## 7. Statistical extension: Elastic Net
+
+```{r}
+source("06_elastic_net.R", echo = TRUE, max.deparse.length = 10000)
+```
+
+## 8. Final model comparison
+
+```{r}
+source("07_comparison.R", echo = TRUE, max.deparse.length = 10000)
+```
+
+```{r}
+knitr::kable(read.csv("outputs/final_comparison.csv"), digits = 3)
+```
+
+## 9. Programming extension: Shiny app
+
+Our app allows users to enter batting statistics, compare next-season wRC+ predictions from the five models, and view model performance and variable importance. The source code is in `app.R`. To run it locally after completing the analysis, open `app.R` in RStudio and select Run App.
+
+[Open the interactive Shiny app](https://jquality16.shinyapps.io/MLB_Player_Performance_Predictor/)
+
+## 10. Project links and sources
+
+- [GitHub repository](https://github.com/RayvenHua/Computational-Statistics-Final-Project---MLB-Player-Prediction-Model)
+- [Project website](https://rayvenhua.github.io/Computational-Statistics-Final-Project---MLB-Player-Prediction-Model/)
+- [FanGraphs batting data](https://www.fangraphs.com/leaders/major-league)
+- [FanGraphs wRC+ documentation](https://library.fangraphs.com/offense/wrc/)
+- [baseballr](https://billpetti.github.io/baseballr/)
+- [tidyverse](https://www.tidyverse.org/)
+- [glmnet](https://glmnet.stanford.edu/)
+- [randomForest](https://cran.r-project.org/package=randomForest)
+- [gbm](https://cran.r-project.org/package=gbm)
+- [Shiny](https://shiny.posit.co/)
+- [R](https://www.r-project.org/)
+
+## AI disclosure
+
+ChatGPT was used to assist with debugging R code, organizing the project, understanding statistical methods, interpreting results, and compiling this Quarto document. 
